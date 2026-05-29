@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>$CHKN · too chicken to sell</title>
+  <!-- minimal style – dark, yellow, red, pepe-green accents -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #f0e9d0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* subtle animated grain / noise overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="1" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.04"/></svg>');
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5rem;
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* typography */
+    h1 {
+      font-size: clamp(4.5rem, 15vw, 7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #f7e05e; /* yellow */
+      text-shadow: 0 0 25px rgba(247, 224, 94, 0.35);
+      margin-bottom: 0.25rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: 600;
+      color: #facc15;
+      text-shadow: 0 0 15px #facc15aa;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-text {
+      font-size: 1.1rem;
+      max-width: 580px;
+      color: #d1c9a5;
+      margin: 0 auto 2rem auto;
+      background: rgba(255, 255, 255, 0.02);
+      border-left: 3px solid #facc15;
+      padding: 0.9rem 1.4rem;
+      border-radius: 0 12px 12px 0;
+      font-weight: 400;
+      backdrop-filter: blur(2px);
+    }
+
+    .glow-text {
+      color: #facc15;
+      text-shadow: 0 0 18px #fbbf24;
+    }
+
+    .red-accent {
+      color: #ef4444;
+      text-shadow: 0 0 12px #ef4444cc;
+    }
+
+    .pepe-green {
+      color: #4ade80;
+      text-shadow: 0 0 14px #4ade80cc;
+    }
+
+    /* mascot image (large centered) */
+    .mascot-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0 1rem;
+      position: relative;
+    }
+
+    .mascot {
+      max-width: 280px;
+      width: 70%;
+      height: auto;
+      filter: drop-shadow(0 0 35px rgba(250, 204, 21, 0.5)) drop-shadow(0 10px 20px rgba(0,0,0,0.7));
+      transition: transform 0.4s ease;
+      animation: floatChicken 5s ease-in-out infinite;
+    }
+
+    @keyframes floatChicken {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* sections style */
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #f7e05e;
+      margin-bottom: 1.8rem;
+      letter-spacing: -0.5px;
+      border-bottom: 2px dashed #ef4444;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      text-shadow: 0 0 20px #eab308;
+    }
+
+    .about-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      max-width: 700px;
+      text-align: left;
+      margin: 0 auto;
+    }
+
+    .meme-block {
+      background: rgba(20, 20, 20, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 1.5rem 1.8rem;
+      border: 1px solid rgba(250, 204, 21, 0.15);
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.8);
+      font-size: 1.15rem;
+      color: #e7dfc1;
+      transition: all 0.25s;
+    }
+
+    .meme-block:hover {
+      border-color: #facc15;
+      box-shadow: 0 0 25px #facc1540;
+    }
+
+    .farm-lore {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: left;
+    }
+
+    .lore-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.8rem;
+    }
+
+    .lore-label {
+      font-weight: 700;
+      color: #facc15;
+      min-width: 110px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .lore-desc {
+      color: #ccccaa;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.8rem;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .token-card {
+      background: #0f0f0f;
+      border: 1px solid #2a2a2a;
+      padding: 1.8rem 1rem;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 0 20px #00000080;
+      transition: 0.2s;
+    }
+
+    .token-card:hover {
+      border-color: #facc15;
+      box-shadow: 0 0 25px #facc1540;
+    }
+
+    .token-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #facc15;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .token-label {
+      color: #b9b28b;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .final-message {
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #f7e05e;
+      text-shadow: 0 0 45px #ef4444, 0 0 20px #facc15;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      animation: pulseGlow 2.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 30px #ef4444, 0 0 20px #facc15; }
+      100% { text-shadow: 0 0 60px #dc2626, 0 0 35px #fbbf24; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 1rem;
+      color: #5a5540;
+      border-top: 1px solid #2a281c;
+      padding-top: 2rem;
+      margin-top: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .chicken-footer {
+      color: #facc15;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .container {
+        padding: 1.5rem 1rem;
+        gap: 3.5rem;
+      }
+      .meme-block {
+        padding: 1.2rem;
+      }
+    }
+
+    /* subtle red pepe-green accents inline */
+    .inline-red {
+      color: #ef4444;
+      font-weight: 600;
+    }
+
+    hr {
+      border: 0.5px solid #2e2b1f;
+      margin: 1rem 0;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HERO SECTION -->
+    <section>
+      <h1>$CHKN</h1>
+      <div class="subtitle">too chicken to sell 🐔</div>
+      <div class="hero-text">
+        $CHKN is a Solana meme coin born from internet chaos, late-night trading addiction, and emotionally damaged chickens.
+      </div>
+      <div class="mascot-wrapper">
+        <!-- SVG mascot: chaotic chicken with pepe vibes -->
+        <svg class="mascot" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="96" fill="#1a1a1a" stroke="#facc15" stroke-width="3" stroke-dasharray="6 6" />
+          <!-- chaotic chicken face -->
+          <ellipse cx="72" cy="85" rx="18" ry="22" fill="white" stroke="#111" stroke-width="2" />
+          <ellipse cx="128" cy="85" rx="18" ry="22" fill="white" stroke="#111" stroke-width="2" />
+          <circle cx="74" cy="87" r="8" fill="#0a0a0a" />
+          <circle cx="130" cy="87" r="8" fill="#0a0a0a" />
+          <circle cx="76" cy="84" r="3" fill="white" />
+          <circle cx="132" cy="84" r="3" fill="white" />
+          <!-- crazy pepe red eyes hint -->
+          <path d="M66 78 L58 68" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+          <path d="M134 78 L142 68" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+          <!-- beak -->
+          <polygon points="100,105 88,118 112,118" fill="#facc15" stroke="#0a0a0a" stroke-width="2" />
+          <!-- comb -->
+          <path d="M85 42 Q100 18 115 42" fill="#ef4444" stroke="#0a0a0a" stroke-width="2" />
+          <circle cx="85" cy="40" r="6" fill="#ef4444" stroke="#111" stroke-width="1.5" />
+          <circle cx="100" cy="28" r="7" fill="#ef4444" stroke="#111" stroke-width="1.5" />
+          <circle cx="115" cy="40" r="6" fill="#ef4444" stroke="#111" stroke-width="1.5" />
+          <!-- small pepe green accents -->
+          <circle cx="58" cy="130" r="9" fill="#4ade80" opacity="0.7" />
+          <circle cx="142" cy="130" r="9" fill="#4ade80" opacity="0.7" />
+          <text x="100" y="175" text-anchor="middle" fill="#facc15" font-size="18" font-weight="bold" font-family="monospace">🐔CHKN🐔</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION (cult manifesto) -->
+    <section>
+      <div class="section-title">📜 THE CLUCK MANIFESTO</div>
+      <div class="about-paragraphs">
+        <div class="meme-block">
+          <span class="pepe-green">$CHKN</span> does not promise utility.<br>
+          It promises <span class="inline-red">emotional support</span> during market crashes.
+        </div>
+        <div class="meme-block">
+          The chicken has seen too many red candles.<br>
+          It no longer feels fear. Only <span class="glow-text">chaos</span>.
+        </div>
+        <div class="meme-block">
+          We are not a community. We are a <span class="red-accent">flock of degenerates</span> with internet trauma and diamond claws.
+        </div>
+        <div class="meme-block">
+          $CHKN was forged in the fires of group chats, at 3AM, when the Solana network was congested and hope was lost.
+        </div>
+      </div>
+    </section>
+
+    <!-- THE FARM SECTION (lore religion) -->
+    <section>
+      <div class="section-title">🐔 THE FARM</div>
+      <div class="farm-lore" style="max-width:650px; margin:0 auto;">
+        <div class="lore-item">
+          <span class="lore-label">THE FARM</span>
+          <span class="lore-desc">A digital void where chickens roam free, unbothered by bear markets.</span>
+        </div>
+        <div class="lore-item">
+          <span class="lore-label">THE CHICKENS</span>
+          <span class="lore-desc">Emotionally unstable, permanently online, they peck at fear and lay golden memes.</span>
+        </div>
+        <div class="lore-item">
+          <span class="lore-label">THE DEGENS</span>
+          <span class="lore-desc">Apostles of the $CHKN order. They buy high, never sell, and communicate through cryptic tweets.</span>
+        </div>
+        <div class="lore-item">
+          <span class="lore-label">INTERNET CHAOS</span>
+          <span class="lore-desc">The sacred element. Without chaos, the chicken sleeps. We awaken it daily.</span>
+        </div>
+      </div>
+      <div style="margin-top:2rem; font-style:italic; color:#b9a34c;">
+        “In the beginning, there was the egg. Then the egg cracked, and $CHKN emerged.”
+      </div>
+    </section>
+
+    <!-- TOKENOMICS (clean text) -->
+    <section>
+      <div class="section-title">📊 TOKENOMICS</div>
+      <div class="token-grid">
+        <div class="token-card">
+          <span class="token-number">1B</span>
+          <span class="token-label">SUPPLY</span>
+        </div>
+        <div class="token-card">
+          <span class="token-number">0%</span>
+          <span class="token-label">TAX</span>
+        </div>
+        <div class="token-card">
+          <span class="token-number">🐔</span>
+          <span class="token-label">COMMUNITY DRIVEN</span>
+        </div>
+        <div class="token-card">
+          <span class="token-number">🔥</span>
+          <span class="token-label">LP BURNED</span>
+        </div>
+      </div>
+      <div style="margin-top:1.8rem; color:#7a7455; font-size:0.95rem;">
+        no team tokens · no presale · pure chicken energy
+      </div>
+    </section>
+
+    <!-- FINAL MESSAGE SECTION -->
+    <section>
+      <div class="final-message">
+        THE FARM<br>IS GROWING.
+      </div>
+      <div style="margin-top:1rem; color:#ef4444; font-weight:500; text-shadow:0 0 8px red;">
+        🐔🔻
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="chicken-footer">too chicken to sell</span><br>
+      <span style="font-size:0.8rem; opacity:0.6;">$CHKN · solana chaos · est. 2024</span>
+    </footer>
+  </div>
+
+  <!-- subtle javascript for smooth scrolling and interactive vibe -->
+  <script>
+    (function() {
+      // smooth scroll already via css, but add little interaction on mascot hover
+      const mascot = document.querySelector('.mascot');
+      if (mascot) {
+        mascot.addEventListener('mouseenter', () => {
+          mascot.style.transition = 'transform 0.2s ease';
+          mascot.style.transform = 'scale(1.05) translateY(-6px)';
+        });
+        mascot.addEventListener('mouseleave', () => {
+          mascot.style.transform = '';
+        });
+      }
+
+      // add slight dynamic glow to token cards on scroll (optional)
+      const cards = document.querySelectorAll('.token-card');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.transition = '0.4s';
+            entry.target.style.borderColor = '#facc15';
+          }
+        });
+      }, { threshold: 0.4 });
+      
+      cards.forEach(card => observer.observe(card));
+
+      // little console easter egg
+      console.log('🐔 $CHKN : too chicken to sell. welcome to the farm.');
+    })();
+  </script>
+</body>
+</html>
